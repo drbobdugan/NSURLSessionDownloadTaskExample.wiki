@@ -2,6 +2,8 @@
 
 A minimized project that demonstrates how use the NSURLSessionDownloadTask class.  The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
 
+![](http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTaskExample/NSURLSessionDownloadTaskScreenshot.png)
+
 - URL: enter the URL of a file you want to download here.
 - State: the state of the application (Ready, Download, Download Complete)
 - Download%: percent of file downloaded (0-100)
