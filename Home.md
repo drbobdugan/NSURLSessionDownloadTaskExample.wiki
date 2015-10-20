@@ -27,10 +27,10 @@ Once the download has completed, your application will be moved from the suspend
 - iOS gives the application 30 seconds TOTAL to handle end of download in the background before suspending the application
 
 If the download completes while the application is in the foreground only the following methods will be called (in this order):
-- via 'NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:'
+- via `NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:`
 - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
 
-It is important to COPY the file you have downloaded from the download task cache '/Library/Caches/com.apple.nsurlsessiond/Downloads/[id]/CFNetworkDownload_...tmp' to a permanent location.  If you do not do this in `NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:` then the file will be lost.  You can accomplish this with code like this (which moves the file from the download task Cache to the Documents directory):
+It is important to COPY the file you have downloaded from the download task cache `/Library/Caches/com.apple.nsurlsessiond/Downloads/[id]/CFNetworkDownload_...tmp` to a permanent location.  If you do not do this in `NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:` then the file will be lost.  You can accomplish this with code like this (which moves the file from the download task Cache to the Documents directory):
 <pre>
    // Prepare destination URL string
     NSArray *parts = [_URL.text componentsSeparatedByString:@"/"];
