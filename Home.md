@@ -26,4 +26,4 @@ Important observations about the behavior of an `NSURLDownloadTask`:
 - if the download completes while the application is in the foreground only the following methods will be called:
    - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
 - if you move the application from the background state -> foreground state during the download
-   -- `NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:` again be called periodically via the application
+   -`NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:` again be called periodically via the application
