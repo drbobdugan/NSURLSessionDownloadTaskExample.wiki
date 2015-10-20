@@ -21,8 +21,27 @@ Important observations about the behavior of an `NSURLDownloadTask`:
    - when I saw fin,ack appear in the Wireshark capture I knew that the download was complete
 - once the download has completed, your application will be moved from the suspended state to actively running in the background.  There were several delegate methods that will be invoked your application while your application is still in the background (in this order):
    - via `UIApplicationDelegate -> handleEventsForBackgroundURLSession` in AppDelegate which triggers the invocation of a `completionHandler()` method
+   - via 'NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:'
    - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
    - via `NSURLSessionDelegate -> :URLSessionDidFinishEventsForBackgroundURLSession:`
    - iOS gives the application 30 seconds TOTAL to handle end of download in the background before suspending the application
-- if the download completes while the application is in the foreground only the following methods will be called:
+- if the download completes while the application is in the foreground only the following methods will be called (in this order):
+   - via 'NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:'
    - via `NSURLSessionTaskDelegate -> NSURLSession:task:didCompleteWithError:`
+- it is important to COPY the file you have downloaded from the download task cache '/Library/Caches/com.apple.nsurlsessiond/Downloads/[id]/CFNetworkDownload_...tmp' to a permanent location.  If you do not do this in 'NSURLSessionDownloadTaskDelegate -> URLSession:downloadTask:didFinishDownloadingToURL:' then the file will be lost.  You can accomplish this with code like this (which moves the file from the download task cache:
+
+<pre>
+   // Prepare destination URL string
+    NSArray *parts = [_URL.text componentsSeparatedByString:@"/"];
+    NSString *filename = [parts lastObject];
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+    NSString *basePath = paths.firstObject;
+    NSURL *destinationURL = [[NSURL alloc] initWithString:[NSString stringWithFormat:@"file:///private/%@/%@", basePath, filename]];
+    
+    // Move file from downloadTask cache to destinationURL
+    NSError *error;
+    if ([[NSFileManager defaultManager] moveItemAtURL:sourceURL toURL:destinationURL error:&error])
+    {
+        NSLog(@"Error during file move to Documents folder... %@",[error localizedDescription]);
+    }
+</pre>
