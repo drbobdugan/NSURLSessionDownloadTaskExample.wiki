@@ -1,6 +1,16 @@
+# NSURLSessionDownloadTaskExample
+
+This is a minimized project that demonstrates how use the NSURLSessionDownloadTask class.  After downloading, building, and running the project you will see a simple UI:
+
+![](http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTask/NSURLSessionDownloadTaskScreenshot.png)
+
+
+
+
+
 NSURLSession -> NSURLDownloadTask -> the download task runs in the application's foreground
    - while application is in foreground -> periodically updates download status via NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:
-   - while applicaiton is in suspended state (e.g. press the home button and swipe to another application) -> iOS moves the download task to the background
+   - while applicaiton is in suspended state (e.g. press the home button and swipe to another application) -> iOS movoes the download task to the background
    - once the download goes into the background it runs on a thread separate from the application
    - this means that NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite: will no longer be called so any download progress mechanism you put in place in this method will not work (for example NSLog() outputs to the console)
    - to get feedback about the download I used a network proxy via rvictl -s 61537c4ef22728f508462abbeaecddd6efc7fc23 and Wireshark (on network device rvi0) to watch network traffic you can see the download is occurring
