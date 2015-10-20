@@ -2,7 +2,8 @@
 
 This is a minimized project that demonstrates how use the NSURLSessionDownloadTask class.  After downloading, building, and running the project you will see a simple UI:
 
-![](http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTask/NSURLSessionDownloadTaskScreenshot.png)
+![](http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTaskExample/NSURLSessionDownloadTaskScreenshot.png)
+
 
 
 
