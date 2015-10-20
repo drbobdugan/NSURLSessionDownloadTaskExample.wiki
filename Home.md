@@ -17,7 +17,7 @@ Important observations about the behavior of an `NSURLDownloadTask`:
    - while application is suspended `NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:` will no longer be called so any download progress mechanism you put in place in this method **will not work** (for example `NSLog()` outputs to the console)
    - to get feedback about the download you can use a network proxy via OSX terminal window command `rvictl -s [your ios device UDID]` and Wireshark (on network device rvi0) to watch network traffic you can see the download is occurring
    - I told Wireshark to filter only traffic between the phone and the ip address of the server I was downloading the document from
-<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTaskExample/NSURLSessionDownloadTaskScreenshot.png" height=500/>
+<img src="http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTaskExample/Wireshark.png" height=500/>
    - when I saw fin,ack appear in the Wireshark capture I knew that the download was complete
 - once the download has completed, your application will be moved from the suspended state to actively running in the background.  There were several delegate methods that will be invoked your application while your application is still in the background (in this order):
    - via `UIApplicationDelegate -> handleEventsForBackgroundURLSession` in AppDelegate which triggers the invocation of a `completionHandler()` method
