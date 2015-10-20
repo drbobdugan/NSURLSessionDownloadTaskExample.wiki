@@ -1,6 +1,6 @@
 # NSURLSessionDownloadTaskExample
 
-This is a minimized project that demonstrates how use the NSURLSessionDownloadTask class.  The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
+A minimized project that demonstrates how use the NSURLSessionDownloadTask class.  The project can be run from xcode (lots of good debugging feedback) or standalone. After downloading, building, and running the project you will see a simple UI:
 
 ![](http://www.stonehill.edu/compsci/bdugan/NSURLSessionDownloadTaskExample/NSURLSessionDownloadTaskScreenshot.png)
 
@@ -10,14 +10,9 @@ This is a minimized project that demonstrates how use the NSURLSessionDownloadTa
 - Time(s): time elapsed since Start Download button pressed
 - Start Download: begins download
 
+Important observations about the behavior of an NSURLDownloadTask:
 
-
-  
-
-
-
-
-NSURLSession -> NSURLDownloadTask -> the download task runs in the application's foreground
+- once the Start Download button is pressed the download task runs in the application's **foreground**
    - while application is in foreground -> periodically updates download status via NSURLSessionDownloadDelegate -> URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:
    - while applicaiton is in suspended state (e.g. press the home button and swipe to another application) -> iOS movoes the download task to the background
    - once the download goes into the background it runs on a thread separate from the application
